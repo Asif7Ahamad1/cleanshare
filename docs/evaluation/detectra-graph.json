@@ -1,0 +1,99 @@
+{
+  "ir": 10,
+  "opsets": [
+    [
+      "",
+      17
+    ]
+  ],
+  "ops": [
+    [
+      "",
+      "Add"
+    ],
+    [
+      "",
+      "Cast"
+    ],
+    [
+      "",
+      "Concat"
+    ],
+    [
+      "",
+      "Conv"
+    ],
+    [
+      "",
+      "Div"
+    ],
+    [
+      "",
+      "Erf"
+    ],
+    [
+      "",
+      "Gather"
+    ],
+    [
+      "",
+      "Gemm"
+    ],
+    [
+      "",
+      "LayerNormalization"
+    ],
+    [
+      "",
+      "MatMul"
+    ],
+    [
+      "",
+      "Mul"
+    ],
+    [
+      "",
+      "Reshape"
+    ],
+    [
+      "",
+      "Slice"
+    ],
+    [
+      "",
+      "Softmax"
+    ],
+    [
+      "",
+      "Squeeze"
+    ],
+    [
+      "",
+      "Transpose"
+    ]
+  ],
+  "initializers": 166,
+  "external": 0,
+  "inputs": [
+    [
+      "pixel_values",
+      [
+        1,
+        3,
+        384,
+        384
+      ],
+      1
+    ]
+  ],
+  "outputs": [
+    [
+      "logit",
+      [
+        1,
+        1
+      ],
+      1
+    ]
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "base_model": "abacusai/Smaug-AI-Image-Detector",
+  "format": "onnx",
+  "file": "model.onnx",
+  "input": { "name": "pixels", "shape": ["batch", 3, 528, 528], "range": [0, 1] },
+  "output": { "name": "logits", "meaning": "sigmoid(logit) = probability the image is AI-generated" },
+  "id2label": { "0": "real", "1": "ai-generated" }
+}

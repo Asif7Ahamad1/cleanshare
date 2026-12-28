@@ -1,0 +1,156 @@
+[
+  {
+    "label": "AI",
+    "file": "shot1.png",
+    "variant": "original",
+    "score": 4.68,
+    "seconds": 19.6
+  },
+  {
+    "label": "AI",
+    "file": "shot1.png",
+    "variant": "jpeg_q45",
+    "score": 32.43,
+    "seconds": 15.58
+  },
+  {
+    "label": "AI",
+    "file": "shot2.png",
+    "variant": "original",
+    "score": 99.99,
+    "seconds": 13.75
+  },
+  {
+    "label": "AI",
+    "file": "shot2.png",
+    "variant": "jpeg_q45",
+    "score": 99.98,
+    "seconds": 10.85
+  },
+  {
+    "label": "AI",
+    "file": "shot3.png",
+    "variant": "original",
+    "score": 99.96,
+    "seconds": 7.13
+  },
+  {
+    "label": "AI",
+    "file": "shot3.png",
+    "variant": "jpeg_q45",
+    "score": 99.86,
+    "seconds": 10.82
+  },
+  {
+    "label": "AI",
+    "file": "shot4.png",
+    "variant": "original",
+    "score": 99.98,
+    "seconds": 12.48
+  },
+  {
+    "label": "AI",
+    "file": "shot4.png",
+    "variant": "jpeg_q45",
+    "score": 99.95,
+    "seconds": 14.27
+  },
+  {
+    "label": "AI",
+    "file": "shot5.png",
+    "variant": "original",
+    "score": 99.99,
+    "seconds": 21.64
+  },
+  {
+    "label": "AI",
+    "file": "shot5.png",
+    "variant": "jpeg_q45",
+    "score": 99.97,
+    "seconds": 23.64
+  },
+  {
+    "label": "AI",
+    "file": "shot6.jpg",
+    "variant": "original",
+    "score": 99.94,
+    "seconds": 11.18
+  },
+  {
+    "label": "AI",
+    "file": "shot6.jpg",
+    "variant": "jpeg_q45",
+    "score": 99.9,
+    "seconds": 10.74
+  },
+  {
+    "label": "camera",
+    "file": "astronaut.png",
+    "variant": "original",
+    "score": 4.52,
+    "seconds": 34.51
+  },
+  {
+    "label": "camera",
+    "file": "astronaut.png",
+    "variant": "jpeg_q45",
+    "score": 0.15,
+    "seconds": 27.26
+  },
+  {
+    "label": "camera",
+    "file": "camera.png",
+    "variant": "original",
+    "score": 0.02,
+    "seconds": 43.75
+  },
+  {
+    "label": "camera",
+    "file": "camera.png",
+    "variant": "jpeg_q45",
+    "score": 0.02,
+    "seconds": 35.77
+  },
+  {
+    "label": "camera",
+    "file": "chelsea.png",
+    "variant": "original",
+    "score": 1.28,
+    "seconds": 8.99
+  },
+  {
+    "label": "camera",
+    "file": "chelsea.png",
+    "variant": "jpeg_q45",
+    "score": 0.04,
+    "seconds": 7.97
+  },
+  {
+    "label": "camera",
+    "file": "coffee.png",
+    "variant": "original",
+    "score": 0.04,
+    "seconds": 11.1
+  },
+  {
+    "label": "camera",
+    "file": "coffee.png",
+    "variant": "jpeg_q45",
+    "score": 0.02,
+    "seconds": 21.6
+  },
+  {
+    "label": "camera",
+    "file": "rocket.jpg",
+    "variant": "original",
+    "score": 0.13,
+    "seconds": 7.36
+  },
+  {
+    "label": "camera",
+    "file": "rocket.jpg",
+    "variant": "jpeg_q45",
+    "score": 0.04,
+    "seconds": 6.8
+  }
+]

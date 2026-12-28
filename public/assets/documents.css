@@ -1,0 +1,9 @@
+.documents-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:24px}
+.documents-grid .panel{min-width:0}.doc-field{display:flex;flex-direction:column;gap:7px;font-size:.9rem;font-weight:600;margin:14px 0}
+.doc-field select,.doc-field input,.doc-field textarea{display:block;width:100%;max-width:100%;border:1px solid var(--border,#cbd5dc);border-radius:8px;padding:10px;font:inherit;color:inherit;background:var(--panel,#fff);box-sizing:border-box}
+.doc-field textarea{font-family:ui-monospace,Consolas,monospace;font-size:.85rem;resize:vertical;line-height:1.5;overflow-wrap:anywhere;white-space:pre-wrap}
+.doc-field input[type=file]{padding:12px}.documents-grid button.full{margin:8px 0}.documents-grid p.warn{padding:10px;border-radius:8px}
+.qr-preview{text-align:center;padding:12px}.qr-preview img{max-width:100%;width:260px;height:auto;image-rendering:pixelated;display:block;margin:12px auto}
+.document-list{list-style:none;padding:0;margin:16px 0;display:grid;gap:8px}.document-list li{border:1px solid var(--border,#cbd5dc);border-radius:8px;padding:10px;overflow-wrap:anywhere}
+.csv-columns{display:grid;gap:8px;max-height:360px;overflow:auto;margin:14px 0;padding:4px}.csv-columns label{display:flex;align-items:center;gap:8px;padding:7px;border:1px solid var(--border,#cbd5dc);border-radius:8px;overflow-wrap:anywhere}.csv-columns span{min-width:0;overflow-wrap:anywhere}.csv-columns input{flex-shrink:0}
+@media(max-width:760px){.documents-grid{grid-template-columns:1fr}}

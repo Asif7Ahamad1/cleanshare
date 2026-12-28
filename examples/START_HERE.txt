@@ -1,0 +1,5 @@
+This is a synthetic password-protected PDF made by CleanShare v0.5.2.
+Double-click the PDF or open it in a compatible PDF reader.
+Demo-only password: CleanShare-demo-2026!
+Try a wrong password first: the photo should not open.
+This password is public for demonstration. Never reuse it for private content.

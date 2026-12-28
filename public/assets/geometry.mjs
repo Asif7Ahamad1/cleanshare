@@ -1,0 +1,4 @@
+const clamp=(v,hi)=>Math.max(0,Math.min(hi,v));
+export function rectFromPoints(a,b,W,H){if(![a.x,a.y,b.x,b.y,W,H].every(Number.isFinite)||W<=0||H<=0)throw Error('Invalid selection.');const x=clamp(Math.floor(Math.min(a.x,b.x)),W),y=clamp(Math.floor(Math.min(a.y,b.y)),H),right=clamp(Math.ceil(Math.max(a.x,b.x)),W),bottom=clamp(Math.ceil(Math.max(a.y,b.y)),H);if(right<=x||bottom<=y)throw Error('Choose a nonempty region.');return {x,y,w:right-x,h:bottom-y};}
+export function normalizeRect(r,W,H){if(![r?.x,r?.y,r?.w,r?.h].every(Number.isFinite)||r.w<=0||r.h<=0)throw Error('Invalid selection.');return rectFromPoints({x:r.x,y:r.y},{x:r.x+r.w,y:r.y+r.h},W,H);}
+export function clipToCrop(r,c){const l=Math.max(r.x,c.x),t=Math.max(r.y,c.y),right=Math.min(r.x+r.w,c.x+c.w),bottom=Math.min(r.y+r.h,c.y+c.h);if(right<=l||bottom<=t)return null;return{x:l-c.x,y:t-c.y,w:right-l,h:bottom-t};}

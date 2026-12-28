@@ -1,0 +1,146 @@
+[
+  {
+    "row": 2501,
+    "label": "fake",
+    "model": "z-image-turbo",
+    "file": "fake-2501.jpg"
+  },
+  {
+    "row": 2502,
+    "label": "fake",
+    "model": "midjourney-7",
+    "file": "fake-2502.jpg"
+  },
+  {
+    "row": 2503,
+    "label": "real",
+    "model": "docci",
+    "file": "real-2503.jpg"
+  },
+  {
+    "row": 2504,
+    "label": "real",
+    "model": "imagenet",
+    "file": "real-2504.jpg"
+  },
+  {
+    "row": 2505,
+    "label": "real",
+    "model": "docci",
+    "file": "real-2505.jpg"
+  },
+  {
+    "row": 2507,
+    "label": "fake",
+    "model": "flux.2-klein-9b",
+    "file": "fake-2507.jpg"
+  },
+  {
+    "row": 2508,
+    "label": "real",
+    "model": "docci",
+    "file": "real-2508.jpg"
+  },
+  {
+    "row": 2509,
+    "label": "real",
+    "model": "docci",
+    "file": "real-2509.jpg"
+  },
+  {
+    "row": 2510,
+    "label": "real",
+    "model": "docci",
+    "file": "real-2510.jpg"
+  },
+  {
+    "row": 2511,
+    "label": "real",
+    "model": "imagenet",
+    "file": "real-2511.jpg"
+  },
+  {
+    "row": 2513,
+    "label": "fake",
+    "model": "ernie-image-turbo",
+    "file": "fake-2513.jpg"
+  },
+  {
+    "row": 2514,
+    "label": "real",
+    "model": "imagenet",
+    "file": "real-2514.jpg"
+  },
+  {
+    "row": 2515,
+    "label": "fake",
+    "model": "frames-23-1-25",
+    "file": "fake-2515.jpg"
+  },
+  {
+    "row": 2516,
+    "label": "real",
+    "model": "imagenet",
+    "file": "real-2516.jpg"
+  },
+  {
+    "row": 2517,
+    "label": "fake",
+    "model": "gpt-image-1.5",
+    "file": "fake-2517.jpg"
+  },
+  {
+    "row": 2518,
+    "label": "real",
+    "model": "imagenet",
+    "file": "real-2518.jpg"
+  },
+  {
+    "row": 2519,
+    "label": "real",
+    "model": "imagenet",
+    "file": "real-2519.jpg"
+  },
+  {
+    "row": 2520,
+    "label": "fake",
+    "model": "wan-video-2.5",
+    "file": "fake-2520.jpg"
+  },
+  {
+    "row": 2521,
+    "label": "real",
+    "model": "docci",
+    "file": "real-2521.jpg"
+  },
+  {
+    "row": 2525,
+    "label": "fake",
+    "model": "sora-2",
+    "file": "fake-2525.jpg"
+  },
+  {
+    "row": 2506,
+    "label": "fake",
+    "model": "z-image-turbo",
+    "file": "fake-2506.jpg"
+  },
+  {
+    "row": 2512,
+    "label": "fake",
+    "model": "z-image-turbo",
+    "file": "fake-2512.jpg"
+  },
+  {
+    "row": 2522,
+    "label": "fake",
+    "model": "gpt-image-1.5",
+    "file": "fake-2522.jpg"
+  },
+  {
+    "row": 2523,
+    "label": "fake",
+    "model": "z-image-turbo",
+    "file": "fake-2523.jpg"
+  }
+]

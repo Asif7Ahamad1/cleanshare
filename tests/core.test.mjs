@@ -1,0 +1,28 @@
+import {test} from 'node:test'; import assert from 'node:assert/strict'; import {readFileSync} from 'node:fs';
+import {inspect, MAX_BYTES} from '../public/assets/preflight.mjs';
+import {verifyCleanPng, canonicalizePng} from '../public/assets/verify.mjs';
+import {rectFromPoints, normalizeRect, clipToCrop} from '../public/assets/geometry.mjs';
+const fixture=n=>new Uint8Array(readFileSync(new URL('./fixtures/'+n,import.meta.url)));
+const png=fixture('with_metadata.png'), jpeg=fixture('with_metadata.jpg');
+test('PNG detects text metadata and size',()=>{let r=inspect(png);assert.equal(r.kind,'png');assert.equal(r.width,40);assert.equal(r.height,30);assert(r.categories.includes('Text metadata'));});
+test('JPEG EXIF identifies device, author, GPS, timestamp and orientation',()=>{let r=inspect(jpeg);assert.equal(r.kind,'jpeg');assert.equal(r.orientation,6);for(const k of ['EXIF','Camera / device','Author','Location (GPS)','Date / time'])assert(r.categories.includes(k),k);});
+test('progressive JPEG supported',()=>assert.equal(inspect(fixture('progressive.jpg')).kind,'jpeg'));
+test('unknown signature rejected',()=>assert.throws(()=>inspect(Uint8Array.of(1,2,3,4))));
+test('corrupted PNG CRC rejected',()=>{let b=png.slice();b[29]^=1;assert.throws(()=>inspect(b),/CRC/);});
+test('decoded pixel budget rejected',()=>assert.throws(()=>inspect(png,100),/pixel|dimension/i));
+test('APNG rejected',()=>assert.throws(()=>inspect(fixture('animated.png')),/animated/i));
+test('PNG trailing bytes rejected',()=>assert.throws(()=>inspect(Uint8Array.from([...png,0])),/trailing/i));
+test('JPEG trailing bytes rejected',()=>assert.throws(()=>inspect(Uint8Array.from([...jpeg,1])),/trailing/i));
+test('truncated JPEG rejected',()=>assert.throws(()=>inspect(jpeg.subarray(0,jpeg.length-3))));
+test('input byte limit',()=>assert.throws(()=>inspect(new Uint8Array(MAX_BYTES+1)),/size/i));
+test('multi-picture JPEG marker rejected',()=>{let mid=Uint8Array.of(255,226,0,6,77,80,70,0);assert.throws(()=>inspect(Uint8Array.from([...jpeg.slice(0,2),...mid,...jpeg.slice(2)])),/multi/i);});
+test('strict verifier rejects source metadata',()=>assert.throws(()=>verifyCleanPng(png,40,30),/chunk/i));
+test('canonicalization strips all ancillary chunks and canary',()=>{let b=canonicalizePng(png,40,30);assert.equal(verifyCleanPng(b,40,30).width,40);assert(!Buffer.from(b).includes(Buffer.from('SYNTHETIC_PRIVATE_CANARY')));});
+test('strict verifier rejects wrong dimensions and appended bytes',()=>{let b=canonicalizePng(png,40,30);assert.throws(()=>verifyCleanPng(b,41,30));assert.throws(()=>verifyCleanPng(Uint8Array.from([...b,0]),40,30));});
+test('mask outward rounding and limits',()=>assert.deepEqual(rectFromPoints({x:3.9,y:8.2},{x:-1,y:15.1},40,30),{x:0,y:8,w:4,h:8}));
+test('nonfinite and zero rectangles rejected',()=>{assert.throws(()=>normalizeRect({x:NaN,y:0,w:5,h:5},40,30));assert.throws(()=>normalizeRect({x:40,y:0,w:5,h:5},40,30));});
+test('crop intersection translates coordinates',()=>assert.deepEqual(clipToCrop({x:3,y:3,w:9,h:9},{x:5,y:5,w:10,h:10}),{x:0,y:0,w:7,h:7}));
+
+test('strip unneeded PNG metadata before the native image decoder',async()=>{const {prepareDecode}=await import('../public/assets/preflight.mjs');const {info,bytes}=prepareDecode(png);assert(info.categories.includes('Text metadata'));assert(!Buffer.from(bytes).includes(Buffer.from('SYNTHETIC_PRIVATE_CANARY')));assert.deepEqual(inspect(bytes).categories,[]);});
+test('strip JPEG application metadata before native decode, retain parsed orientation',async()=>{const {prepareDecode}=await import('../public/assets/preflight.mjs');const {info,bytes}=prepareDecode(jpeg);assert.equal(info.orientation,6);assert(info.categories.includes('Location (GPS)'));assert.equal(inspect(bytes).orientation,1);assert(!Buffer.from(bytes).includes(Buffer.from('PRIVATE_AUTHOR')));});
+test('deterministic mutation corpus never returns invalid dimensions',()=>{let seed=0x9e3779b9;const rand=()=>{seed^=seed<<13;seed^=seed>>>17;seed^=seed<<5;return seed>>>0;};for(let i=0;i<10000;i++){const orig=i%2?png:jpeg;const b=orig.slice(0,rand()%orig.length+1);if(b.length)b[rand()%b.length]^=(rand()%255)+1;let r;try{r=inspect(b);}catch(e){assert(e instanceof Error);continue;}assert(r.width>0&&r.height>0&&r.width*r.height<=16_000_000);}});

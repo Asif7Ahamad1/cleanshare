@@ -1,0 +1,5 @@
+eb53e460c5adbd68d82de2e5a21318815bb6c6ac5288c0eadcb63d2003a21792  public/assets/ocr/eng.mjs
+bae16fd58f74fa62635381ffb595470e65c597a39778cf357d2952c89cce7068  public/assets/ocr/hin.mjs
+bc40c8a15196236b2314db0856f72ca0b49980cd5413b8c852a7349f5fee0859  public/assets/ocr/jsQR.js
+eef5f8b2f8e20e150680b20adaec4a60babafee3adbe8a94583c81fee46e8680  public/assets/ocr/tesseract-core-lstm.wasm.js
+576b7df7e3393e137e51849357c9adb53fe7ac1bb69bfa06cf3d61520f182c6d  public/assets/ocr/worker.min.js

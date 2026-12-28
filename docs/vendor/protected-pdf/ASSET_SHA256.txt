@@ -1,0 +1,2 @@
+5331d84c0cf6bc7415ca06b239a34552cf493bb3ee472c3ac558d4a0ef40d373  public/assets/protected-pdf/vendor/pdf-encrypt.umd.js
+0f9a5cad07941f0826586c94e089d89b918c46e5c17cf2d5a3c6f666e3bc694f  public/assets/protected-pdf/vendor/pdf-lib.min.js

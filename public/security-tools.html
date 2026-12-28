@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Check file integrity, inspect file signatures and password-encrypt files locally. No file uploads.">
+<title>CleanShare | File security</title>
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/security-tools.css">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<script type="module" src="/assets/security-tools-app.mjs"></script>
+<link rel="stylesheet" href="/assets/velvet-theme.css"><link rel="canonical" href="https://cleanshare-cpu.pages.dev/security-tools"><meta name="robots" content="index,follow"></head>
+<body>
+<header class="top">
+<a class="brand" href="/" aria-label="CleanShare home"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2 4 5v7c0 5 3.5 8.3 8 10 4.5-1.7 8-5 8-10V5z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m8 12 3 3 5-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Clean<span>Share</span></a><span class="app-version">v0.6.0</span>
+<nav class="toolnav" aria-label="Tools"><a href="/">All tools</a><a href="/tools.html">Image tools</a><a href="/pdf-tools.html">PDF tools</a><a href="/documents.html">Document tools</a><a href="/security-tools.html" aria-current="page">File security</a><a href="/media.html">Media</a><a href="/workflow.html">Workflows</a></nav>
+<div class="local-badge"><span class="dot"></span> LOCAL PROCESSING</div>
+<button id="security-clear" class="ghost" type="button">Clear session</button>
+</header><div class="workspace-subnav" aria-label="Related tools"><span>Workspace:</span><a href="/security-tools.html" aria-current="page">Lock / unlock originals</a><a href="/protect-photo.html">Password-protected PDF</a><a href="/secure-archive.html">Protected ZIP archives</a><a href="/integrity.html">Integrity, folder checks & backup</a></div>
+<main class="security-tools">
+<section class="hero"><div class="eyebrow">PASSWORD-PROTECTED SHARING</div><h1>Lock a file. <em>Share privately.</em></h1><p>Protect a photo or any file with a password. The recipient needs the locked file and the same password to restore its contents. No file upload or account.</p></section>
+<div class="security-layout lock-layout">
+<section class="panel lock-panel">
+<div class="security-segment lock-segment" role="group" aria-label="File protection mode">
+<button id="security-encrypt-mode" type="button" class="mode" aria-pressed="true"><span aria-hidden="true">🔒</span> Lock a file</button>
+<button id="security-decrypt-mode" type="button" class="mode" aria-pressed="false"><span aria-hidden="true">🔓</span> Unlock a file</button>
+</div><p><a class="tool-link" href="/protect-photo.html">Lock photo as PDF (recipient opens with password) / existing PDF →</a></p><p><a class="tool-link" href="/secure-archive.html">Lock multiple files in a standard AES ZIP →</a></p>
+<div class="panel-head"><span class="eyebrow" id="security-mode-eyebrow">01 / LOCK YOUR FILE</span><h2 id="security-mode-heading">Choose your original file</h2><p id="security-mode-description">Photo, PDF or another file up to 32 MiB.</p></div>
+<label id="security-drop" class="drop" for="security-file"><span class="drop-icon" aria-hidden="true">↑</span><strong id="security-drop-title">Choose or drop a file</strong><span>From your device · never uploaded</span><input id="security-file" type="file" aria-label="Choose file"></label>
+<p id="security-status" class="status" role="status" aria-live="polite">Choose a file to lock.</p>
+<div id="security-selected" class="lock-selected" hidden><strong id="security-selected-name"></strong><span id="security-selected-size"></span></div>
+<label class="security-label" for="security-password" id="security-password-label">Create a password</label>
+<input id="security-password" type="password" autocomplete="new-password" maxlength="256" spellcheck="false" placeholder="At least 12 characters">
+<div id="security-confirm-wrap"><label class="security-label" for="security-confirm">Repeat your password</label><input id="security-confirm" type="password" autocomplete="new-password" maxlength="256" spellcheck="false" placeholder="Type it again"></div>
+<div id="security-generator" class="security-segment"><button type="button" class="secondary" data-generator="password">Generate random password</button><button type="button" class="secondary" data-generator="phrase">Generate 10-word passphrase</button><label><input type="checkbox" data-generator="show"> Reveal password</label><button type="button" class="secondary" data-generator="copy">Copy password</button><p class="fine" data-generator="message" role="status"></p></div><p class="fine" id="security-password-hint">Use a long, unique passphrase. CleanShare cannot recover a forgotten password.</p>
+<button id="security-protect" class="primary full lock-action" type="button" disabled>Lock file</button>
+<p id="security-crypto-status" role="status" class="status">Choose a file and enter a password.</p>
+<div id="security-output-wrap" class="lock-output" hidden>
+<p id="security-recovered-name" class="fine"></p>
+<a id="security-output" class="security-download primary" download>Download output</a>
+<p id="security-output-help" class="fine"></p>
+</div>
+</section>
+<aside class="security-work">
+<section class="panel lock-instructions"><span class="eyebrow">HOW SHARING WORKS</span><h2>Send the locked copy</h2>
+<ol class="lock-steps"><li><b>Lock it</b><span>Select a file and set a password.</span></li><li><b>Send the .cse file</b><span>Share the downloaded locked copy by any method that accepts files. It is not a normal image anymore.</span></li><li><b>Recipient unlocks it</b><span>They open CleanShare, choose Unlock a file, select the .cse file and enter your original password.</span></li></ol>
+<div class="security-note"><strong>Important:</strong> Share the password separately through a trusted channel. Anyone who obtains both the file and password can unlock it. This protects the locked copy, not the original or already-unlocked copies.</div>
+<a class="security-handoff" href="https://velvet-transfer.hosted-api.workers.dev/" rel="noopener noreferrer" target="_blank">Open Velvet Transfer ↗</a>
+<p class="fine">Optional. Select the locked file yourself on the separate site. This app never uploads or sends a file automatically. The recipient must have access to compatible CleanShare software.</p>
+</section>
+<details class="panel security-crypto-detail"><summary>How is the file protected?</summary><p>AES-256-GCM authenticated encryption with PBKDF2-SHA-256 (600,000 iterations), a fresh random salt and IV. The password is not embedded in the locked file. CleanShare .cse is its own format, not password-protected PDF or ZIP.</p><p>Wrong passwords or modified ciphertext produce no output. Someone with the file can try password guesses offline, so use a strong passphrase. Encryption does not scan for viruses.</p></details>
+</aside>
+</div>
+<details class="panel lock-advanced" id="security-advanced"><summary>Advanced file security &amp; inspection</summary><p class="fine">Optional: not required to lock or unlock a file. Signature checks, metadata indicators, SHA-256 comparison and review receipts use the file already selected above.</p><div class="security-layout">
+<section class="panel security-source"><div class="panel-head"><span class="eyebrow">INSPECTION</span><h2>File details</h2><p>Information appears after selecting a file above.</p></div><div id="security-report" hidden>
+<div class="security-kv"><span>Filename (display-safe)</span><strong id="security-name"></strong></div>
+<div class="security-kv"><span>Size</span><strong id="security-size"></strong></div>
+<div class="security-kv"><span>Recognized signature</span><strong id="security-type"></strong></div>
+<div class="security-kv"><span>Extension check</span><strong id="security-extension"></strong></div>
+<p id="security-extension-detail" class="fine"></p>
+<div class="security-kv"><span>Body preflight</span><strong id="security-structure"></strong></div>
+<p id="security-structure-detail" class="fine"></p>
+<div id="security-categories-wrap" hidden><h3>Possible exposure categories</h3><ul id="security-categories" class="security-pills"></ul></div>
+<h3>Origin metadata hints</h3>
+<p id="security-origin"></p><ul id="security-clues" class="security-pills"></ul>
+<p class="security-note">Origin is unverified. Camera tags and generation markers can be edited; no C2PA, digital signature or publisher certificate validation is performed.</p>
+</div>
+<div class="security-note"><strong>Important:</strong> byte signatures can be forged and recognized files may still be dangerous. Unknown or mismatched extensions do not establish maliciousness. Use established antivirus and trusted senders where needed.</div>
+</section><div class="security-work"><section class="panel">
+<div class="panel-head"><span class="eyebrow">02 / VERIFY INTEGRITY</span><h2>SHA-256 fingerprints</h2><p>Compare the whole file with a hash from a trusted independent source.</p></div>
+<label class="security-label" for="security-digest">Calculated hash</label>
+<div class="security-inputrow"><input id="security-digest" readonly placeholder="Choose a file first" spellcheck="false" aria-label="Calculated SHA-256 hash"><button id="security-copy" class="secondary" type="button" disabled>Copy</button></div>
+<label class="security-label" for="security-expected">Expected SHA-256 hash</label>
+<input id="security-expected" placeholder="64 hexadecimal characters" autocomplete="off" spellcheck="false" maxlength="70">
+<button id="security-compare" class="primary" type="button" disabled>Compare hashes</button>
+<p id="security-compare-result" class="status" role="status">A match means the bytes match the hash; it does not prove sender identity or safety.</p>
+</section>
+<section class="panel">
+<div class="panel-head"><span class="eyebrow">04 / SHARE WITH CARE</span><h2>Pre-share review</h2><p>Record checks without sending a file to a remote service. These are your confirmations, not a security certificate.</p></div>
+<div class="security-checklist">
+<label><input type="checkbox" id="security-check-visible"> <span>I reviewed visible content for private information.</span></label>
+<label><input type="checkbox" id="security-check-meta"> <span>I reviewed possible metadata exposure.</span></label>
+<label><input type="checkbox" id="security-check-recipient"> <span>I confirmed the recipient and intended sharing method.</span></label>
+<label><input type="checkbox" id="security-include-hash"> <span>Include SHA-256 in the receipt (it may identify this file).</span></label>
+</div>
+<button id="security-receipt" type="button" class="secondary" disabled>Download checklist receipt</button>
+<p class="fine">Receipt excludes filename and raw metadata. It is a local JSON record, not cryptographic proof of authenticity or safety.</p>
+</section></div></div></details>
+<section class="security-foot"><p><strong>Session privacy:</strong> no application file or password storage, analytics, or processing requests. Clearing removes displayed results and revokes temporary download links; it cannot guarantee secure memory erasure or remove downloads already saved to your device. Password manager/browser/OS behavior is outside CleanShare’s control.</p></section>
+</main>
+<footer><span>CleanShare Velvet · v0.6.0</span><span>Clean. Protect. Verify.</span></footer></body>
+</html>

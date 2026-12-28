@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://cleanshare-cpu.pages.dev/sitemap.xml

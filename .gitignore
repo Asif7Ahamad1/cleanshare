@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+node_modules/
+.env*
+.wrangler/
+tests/desktop.png
+tests/mobile.png
+*.pem
+*.key
+*.log

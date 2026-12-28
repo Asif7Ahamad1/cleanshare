@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CleanShare | Integrity and privacy checks</title>
+<meta name="description" content="Create and verify checksums, audit selected files against privacy and upload requirements, and make authenticated portable backups locally.">
+<link rel="stylesheet" href="/assets/style.css"><link rel="stylesheet" href="/assets/integrity.css"><link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<script type="module" src="/assets/integrity-app.mjs"></script><link rel="stylesheet" href="/assets/velvet-theme.css"><link rel="canonical" href="https://cleanshare-cpu.pages.dev/integrity"><meta name="robots" content="index,follow"></head>
+<body>
+<header class="top"><a class="brand" href="/" aria-label="CleanShare home"><span class="mark" aria-hidden="true">✓</span>Clean<span>Share</span></a><span class="app-version">v0.6.0</span>
+<nav class="toolnav" aria-label="Tools"><a href="/">All tools</a><a href="/tools.html">Image tools</a><a href="/pdf-tools.html">PDF tools</a><a href="/documents.html">Document tools</a><a href="/security-tools.html" aria-current="location">File security</a><a href="/media.html">Media</a><a href="/workflow.html">Workflows</a></nav>
+<div class="local-badge"><span class="dot"></span> LOCAL PROCESSING</div><button id="integrity-clear" class="ghost" type="button">Clear session</button></header><div class="workspace-subnav" aria-label="Related tools"><span>Workspace:</span><a href="/security-tools.html">Lock / unlock originals</a><a href="/protect-photo.html">Password-protected PDF</a><a href="/secure-archive.html">Protected ZIP archives</a><a href="/integrity.html" aria-current="page">Integrity, folder checks & backup</a></div>
+<main class="integrity-main">
+<section class="hero"><div class="eyebrow">INTEGRITY &amp; PORTABLE WORKSPACE</div><h1>Check before <em>you share.</em></h1><p>Make a record of exact bytes, inspect selected files, test your own upload limits or carry a password-protected backup. All processing runs locally; no file upload or cloud storage.</p></section>
+<div class="integrity-tabs" role="group" aria-label="Integrity tools">
+<button id="mode-manifest" class="mode" aria-pressed="true" type="button">SHA-256 manifests</button>
+<button id="mode-audit" class="mode" aria-pressed="false" type="button">Folder privacy audit</button>
+<button id="mode-upload" class="mode" aria-pressed="false" type="button">Upload limits</button>
+<button id="mode-backup" class="mode" aria-pressed="false" type="button">Encrypted backup</button>
+<button id="mode-dashboard" class="mode" aria-pressed="false" type="button">Security dashboard</button>
+</div>
+<div class="integrity-layout">
+<section class="panel integrity-controls">
+<div id="view-manifest">
+<div class="panel-head"><span class="eyebrow">01 / HASH</span><h2>File integrity manifest</h2><p>Hash files in 1 MiB pieces; supports up to 100 selected files, 2 GiB each and 8 GiB combined. Large selections may take time.</p></div>
+<label class="integrity-field">Action<select id="manifest-action"><option value="make">Create manifest</option><option value="verify">Verify against existing manifest</option></select></label>
+<label class="integrity-file">Select files<input id="manifest-files" type="file" multiple></label>
+<label class="integrity-field" id="manifest-reference-wrap" hidden>Reference manifest (JSON, up to 128 KiB)<input id="manifest-reference" type="file" accept=".json,application/json"></label>
+<label class="review" id="manifest-name-wrap"><input id="manifest-names" type="checkbox"> Include sanitized file names in the manifest. They may reveal private information.</label>
+<p class="fine">By default files are identified by neutral ordinal IDs. Manifests contain file lengths and whole-file SHA-256, which can identify known files. Verification compares the multiset of byte hashes and lengths, not filenames or order.</p>
+<button id="manifest-run" type="button" class="primary full" disabled>Hash selected files</button>
+</div>
+<div id="view-audit" hidden>
+<div class="panel-head"><span class="eyebrow">02 / INSPECT</span><h2>Selected-folder privacy audit</h2><p>Only files you select are inspected. No automatic disk or system scan. Up to 100 files; selection capped at 8 GiB, body preflight limited to 100 MiB combined.</p></div>
+<label class="integrity-file">Select one folder (browser support required)<input id="audit-folder" type="file" webkitdirectory multiple></label>
+<label class="integrity-file">Or select individual files<input id="audit-files" type="file" multiple></label>
+<p class="fine">Checks recognized byte prefixes, extension mismatches and bounded metadata/structure indicators for JPEG, PNG, PDF and CSE. Report omits names, paths and raw metadata values. Visible secrets are not detected comprehensively.</p>
+<button id="audit-run" type="button" class="primary full" disabled>Inspect selection</button>
+</div>
+<div id="view-upload" hidden>
+<div class="panel-head"><span class="eyebrow">03 / PACKAGE</span><h2>Upload package limits</h2><p>Enter the instructions from your actual form or portal. Measured byte size, file count and recognized prefixes are checked only.</p></div>
+<label class="integrity-file">Select proposed upload files<input id="upload-files" type="file" multiple></label>
+<div class="integrity-pair"><label class="integrity-field">Maximum KB per file<input id="upload-each" type="number" min="1" max="2147483" value="200" step="1"></label><label class="integrity-field">Maximum KB combined<input id="upload-total" type="number" min="1" max="8589934" value="1000" step="1"></label></div>
+<div class="integrity-pair"><label class="integrity-field">Maximum files<input id="upload-count" type="number" min="1" max="100" value="10" step="1"></label><label class="integrity-field">Required format<select id="upload-format"><option value="any">Any format</option><option value="pdf">PDF</option><option value="jpeg">JPEG</option><option value="png">PNG</option><option value="webp">WebP</option><option value="gif">GIF</option><option value="bmp">BMP</option><option value="tiff">TIFF</option><option value="zip">ZIP family</option><option value="cse">CSE envelope</option></select></label></div>
+<p class="fine">1 KB = 1,000 bytes. File type is based on the recognized prefix, not the filename. This is not a complete format validator or proof of portal acceptance.</p>
+<button id="upload-run" type="button" class="primary full" disabled>Check entered limits</button>
+</div>
+<div id="view-backup" hidden>
+<div class="panel-head"><span class="eyebrow">04 / PROTECT</span><h2>Portable encrypted workspace backup</h2><p>Choose finished documents and optional workflow JSON yourself. The app does not silently collect files from other tools, passwords or device data.</p></div>
+<label class="integrity-field">Action<select id="backup-action"><option value="make">Make encrypted backup</option><option value="restore">Recover a backup (.cse)</option></select></label>
+<label class="integrity-file" id="backup-files-wrap">Choose files (up to 20 nonempty files, 30 MiB combined)<input id="backup-files" type="file" multiple></label>
+<label class="integrity-file" id="backup-restore-wrap" hidden>Choose portable encrypted backup<input id="backup-source" type="file" accept=".cse"></label>
+<label class="review" id="backup-name-wrap"><input id="backup-names" type="checkbox"> Include sanitized source filename bases in the encrypted archive.</label>
+<label class="integrity-field">Password / passphrase<input id="backup-password" type="password" autocomplete="new-password" minlength="12" maxlength="256"></label>
+<label class="integrity-field" id="backup-confirm-wrap">Confirm password<input id="backup-confirm" type="password" autocomplete="new-password" minlength="12" maxlength="256"></label>
+<label class="review"><input id="backup-reviewed" type="checkbox"> I reviewed the selected files and understand that the recovered ZIP contains original, unchanged plaintext files.</label>
+<p class="fine">The portable archive uses the existing authenticated CSE format (AES-256-GCM, PBKDF2-SHA-256). Use a long unique passphrase. Passwords are not stored, and there is no password recovery. This is not a persistent vault or standard encrypted ZIP.</p>
+<button id="backup-run" type="button" class="primary full" disabled>Create encrypted backup</button>
+</div>
+<div id="view-dashboard" hidden>
+<div class="panel-head"><span class="eyebrow">05 / RELEASE</span><h2>Security dashboard</h2><p>CleanShare v0.6.0 offline release inventory. This is static release information, never a live vulnerability or antivirus scan.</p></div>
+<h3>Bundled components</h3><dl class="integrity-versions" id="vendor-list">
+<div><dt>PDF.js</dt><dd>6.5.438</dd></div><div><dt>Tesseract.js / core</dt><dd>7.0.0 / 7.0.0</dd></div><div><dt>English / Hindi model packages</dt><dd>1.0.0 / 1.0.0</dd></div><div><dt>jsQR</dt><dd>1.4.0</dd></div><div><dt>pdf-lib</dt><dd>1.17.1</dd></div><div><dt>@pdfsmaller/pdf-encrypt</dt><dd>1.2.0</dd></div><div><dt>@noble/hashes</dt><dd>2.0.1</dd></div><div><dt>@zip.js/zip.js</dt><dd>2.29.0</dd></div>
+</dl><p class="fine">Recorded dependency advisory snapshots: 28 Dec 2026 (bundled PDF.js, OCR/QR, PDF encryption, hashing and AES ZIP package-lock audit records). Zero reported npm advisories is not a guarantee; review again before each release.</p>
+<h3>Verify a downloaded release</h3><label class="integrity-file">Select downloaded release archive<input id="release-file" type="file"></label><label class="integrity-field">Expected SHA-256 from a separately trusted source<input id="release-sha" type="text" autocomplete="off" maxlength="128" spellcheck="false" placeholder="64 hexadecimal characters"></label>
+<p class="fine">Do not trust an expected hash obtained only from the same unverified archive. A match cannot authenticate the publisher without a separate trusted source.</p><button id="release-run" type="button" class="primary full" disabled>Compare release checksum</button>
+</div>
+<p id="integrity-status" class="status" role="status" aria-live="polite">Preparing local worker…</p>
+<progress id="integrity-progress" aria-label="Current file hashing progress" max="1" value="0" hidden></progress>
+</section>
+<section class="panel integrity-results" aria-labelledby="integrity-result-heading">
+<div class="panel-head"><span class="eyebrow">RESULT / REVIEW</span><h2 id="integrity-result-heading">Inspect your result</h2><p>Review before sharing. Technical checks cannot prove a file came from a trusted sender or is safe.</p></div>
+<div id="integrity-empty" class="empty"><strong>Ready for your selection</strong><p>No files are processed until you start a tool.</p></div>
+<div id="integrity-result" hidden><p id="integrity-summary" class="integrity-summary" role="status"></p><p class="fine" id="integrity-limitation"></p>
+<div class="integrity-table" id="integrity-table-wrap" hidden><table><thead><tr id="integrity-table-head"></tr></thead><tbody id="integrity-table-body"></tbody></table></div>
+<label class="review" id="integrity-download-review" hidden><input id="integrity-accept-output" type="checkbox"> I understand the recovered archive contains private original content.</label>
+<button id="integrity-download" class="primary" type="button" disabled>Download result</button>
+</div>
+</section>
+</div>
+<section class="bottom"><div><div class="eyebrow">PRIVACY BY DESIGN</div><h2>Selected by you. Processed locally.</h2></div><div><p>Clear session releases file references, passwords, reports and output URLs. Files already downloaded remain on your device. The browser and its extensions may independently retain data; this is not a secure erase utility.</p></div></section>
+</main><footer><span>CleanShare Velvet · v0.6.0</span><span>Clean. Protect. Verify.</span></footer></body></html>

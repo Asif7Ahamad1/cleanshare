@@ -1,0 +1,14 @@
+[
+  {
+    "row": 2513,
+    "label": "fake",
+    "variant": "original",
+    "reason": "OSError"
+  },
+  {
+    "row": 2513,
+    "label": "fake",
+    "variant": "jpeg_q45",
+    "reason": "OSError"
+  }
+]
